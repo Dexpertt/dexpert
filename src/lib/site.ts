@@ -20,7 +20,7 @@ export const site = {
   phone: "+91 98737 63204",
   phoneRaw: "+919873763204",
   whatsapp: "919873763204",
-  email: "hello@dexpert.in", // TODO(owner): confirm the business email address
+  email: "info@dexpert.in",
   address: {
     locality: "New Delhi",
     region: "Delhi",
