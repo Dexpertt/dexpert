@@ -33,6 +33,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Send the old Vercel addresses to the real domain so ads and links always land on dexpert.in.
+      ...["dexpertai.vercel.app", "dexpert-one.vercel.app"].map((host) => ({
+        source: "/:path*",
+        has: [{ type: "host" as const, value: host }],
+        destination: "https://dexpert.in/:path*",
+        permanent: true,
+      })),
       { source: "/home", destination: "/", permanent: true },
       { source: "/book", destination: "/book-consultation", permanent: true },
       { source: "/roi-calculator", destination: "/ai-roi-calculator", permanent: true },
