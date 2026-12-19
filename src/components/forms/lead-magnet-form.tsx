@@ -101,6 +101,7 @@ export function LeadMagnetForm({ compact = false }: { compact?: boolean }) {
             </>
           )}
         </Button>
+        <p className="mt-3 text-xs text-subtle">By submitting, you agree to be contacted about your enquiry and to our <Link href="/privacy-policy" className="underline hover:text-primary">Privacy Policy</Link>.</p>
         {serverError && <p role="alert" className="mt-2 text-sm text-danger">{serverError}</p>}
         <p className="mt-3 text-center text-xs text-subtle">Free. No spam. Your details are only used to send your audit and follow up once.</p>
       </div>

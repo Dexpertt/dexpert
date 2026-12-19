@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CheckCircle2, Quote, Star, Target, Lightbulb } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Target, Lightbulb } from "lucide-react";
 import { projects, getProject } from "@/content/portfolio";
 import { buildMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/shared/page-hero";
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/portfolio/[slug]"
   const p = getProject(slug);
   if (!p) return {};
   return buildMetadata({
-    title: `${p.title} | D Expert Portfolio`,
+    title: `${p.title} | Sample Project | D Expert`,
     description: p.summary,
     path: `/portfolio/${p.slug}`,
     keywords: [...p.categories, p.industry],
@@ -39,9 +39,9 @@ export default async function ProjectPage({ params }: PageProps<"/portfolio/[slu
   return (
     <>
       <PageHero
-        eyebrow={`${p.industry} · ${p.year}`}
+        eyebrow={`Sample project · ${p.industry}`}
         title={p.title}
-        description={p.summary}
+        description={`${p.summary} This is an illustrative example of what we build; details are representative, not a specific client's results.`}
         breadcrumbs={[
           { name: "Portfolio", path: "/portfolio" },
           { name: p.title, path: `/portfolio/${p.slug}` },
@@ -172,22 +172,6 @@ export default async function ProjectPage({ params }: PageProps<"/portfolio/[slu
         </div>
       </section>
 
-      {/* Testimonial */}
-      <section className="py-16">
-        <div className="container-x">
-          <Reveal className="glass-strong border-gradient mx-auto max-w-4xl rounded-[2rem] p-8 text-center md:p-14">
-            <Quote className="mx-auto size-10 text-primary/60" aria-hidden />
-            <div className="mt-4 flex justify-center gap-1" aria-label="5 out of 5 stars">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="size-4 fill-warning text-warning" aria-hidden />
-              ))}
-            </div>
-            <blockquote className="mt-6 text-xl leading-relaxed text-foreground md:text-2xl">&ldquo;{p.testimonial.quote}&rdquo;</blockquote>
-            <p className="mt-6 font-medium text-foreground">{p.testimonial.name}</p>
-            <p className="text-sm text-muted">{p.testimonial.role}</p>
-          </Reveal>
-        </div>
-      </section>
 
       {others.length > 0 && (
         <section className="py-16">

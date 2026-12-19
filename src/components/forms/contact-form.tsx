@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -96,6 +97,7 @@ export function ContactForm() {
         <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={isSubmitting}>
           {isSubmitting ? <Loader2 className="animate-spin" /> : <Send />} Send message
         </Button>
+        <p className="mt-3 text-xs text-subtle">By submitting, you agree to be contacted about your enquiry and to our <Link href="/privacy-policy" className="underline hover:text-primary">Privacy Policy</Link>.</p>
         {error && <p role="alert" className="mt-2 text-sm text-danger">{error}</p>}
       </div>
     </form>

@@ -41,7 +41,7 @@ export const founderTimeline = [
   { year: "Growth", title: "From campaigns to systems", desc: "Saw that leads were lost in follow-up, and began building CRM and email automation for clients." },
   { year: "AI shift", title: "Embracing AI agents", desc: "Started building AI chatbots and workflow automations as large language models matured." },
   { year: "D Expert", title: "Founded D Expert", desc: "Brought AI voice agents, automation and marketing together into one growth system." },
-  { year: "Today", title: "50+ projects delivered", desc: "Helping clinics, local businesses, agencies and startups in India and abroad scale with AI." },
+  { year: "Today", title: "Building AI growth systems", desc: "Helping clinics, local businesses, agencies and startups in India and abroad scale with AI." },
 ];
 
 export const founderWhy = [

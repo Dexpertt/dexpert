@@ -162,7 +162,7 @@ export default function FounderPage() {
             </div>
           </div>
           <div>
-            <SectionHeading align="left" eyebrow="Results" title="By the numbers" />
+            <SectionHeading align="left" eyebrow="Commitments" title="What you get" />
             <div className="mt-12 grid grid-cols-2 gap-4">
               {trustStats.map((s) => (
                 <div key={s.label} className="glass rounded-3xl p-6">

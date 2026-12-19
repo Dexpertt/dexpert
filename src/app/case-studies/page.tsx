@@ -20,13 +20,13 @@ export default function CaseStudiesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Case Studies"
+        eyebrow="Example Scenarios"
         title={
           <>
-            Real problems. <span className="text-gradient-animated">Systematic fixes.</span>
+            Common problems. <span className="text-gradient-animated">Systematic fixes.</span>
           </>
         }
-        description="A closer look at how we diagnose growth leaks and build AI, automation and marketing systems that close them."
+        description="Illustrative scenarios showing how we diagnose growth leaks and build AI, automation and marketing systems that close them. Businesses are not named and outcomes are typical benefits, not guaranteed results."
         breadcrumbs={[{ name: "Case Studies", path: "/case-studies" }]}
       />
       <section className="pb-16">

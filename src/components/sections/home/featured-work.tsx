@@ -15,11 +15,11 @@ export function FeaturedWork() {
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
             align="left"
-            eyebrow="Selected work"
+            eyebrow="Sample projects"
             title={<span id="work-title">AI systems & websites <span className="text-gradient">that do the work</span></span>}
           />
           <Button variant="secondary" asChild>
-            <Link href="/portfolio">View full portfolio</Link>
+            <Link href="/portfolio">View all examples</Link>
           </Button>
         </div>
         <Stagger className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">

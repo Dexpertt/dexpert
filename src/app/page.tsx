@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { Hero } from "@/components/sections/home/hero";
 import { TrustStats } from "@/components/sections/home/trust-stats";
-import { LogoMarquee } from "@/components/sections/home/logo-marquee";
 import { ServicesBento } from "@/components/sections/home/services-bento";
 import { VoiceSection } from "@/components/sections/home/voice-section";
 import { AutomationSection } from "@/components/sections/home/automation-section";
@@ -11,7 +10,6 @@ import { GrowthSection } from "@/components/sections/home/growth-section";
 import { ProcessSection } from "@/components/sections/home/process-section";
 import { VideoIntro } from "@/components/sections/home/video-intro";
 import { FeaturedWork } from "@/components/sections/home/featured-work";
-import { Testimonials } from "@/components/sections/home/testimonials";
 import { ToolsPromo } from "@/components/sections/home/tools-promo";
 import { LeadMagnetSection } from "@/components/sections/lead-magnet-section";
 import { ContactGlobeSection } from "@/components/sections/contact-globe-section";
@@ -32,7 +30,6 @@ export default function HomePage() {
     <>
       <Hero />
       <TrustStats />
-      <LogoMarquee />
       <ServicesBento />
       <VoiceSection />
       <AutomationSection />
@@ -41,7 +38,6 @@ export default function HomePage() {
       <ProcessSection />
       <VideoIntro />
       <FeaturedWork />
-      <Testimonials />
       <ToolsPromo />
       <LeadMagnetSection />
       <FAQSection faqs={homeFaqs} description="Straight answers about AI agents, automation, timelines and pricing." />

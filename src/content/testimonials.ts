@@ -53,12 +53,12 @@ export const testimonials = [
   },
 ];
 
-/** PLACEHOLDER stats from the brief. TODO(owner): confirm these numbers are accurate. */
+/** Service facts (not performance claims). Replace with verified results only when you have them. */
 export const trustStats = [
-  { value: 50, suffix: "+", label: "Projects Completed" },
-  { value: 100, suffix: "+", label: "Automations Built" },
-  { value: 30, suffix: "+", label: "Websites Created" },
-  { value: 95, suffix: "%", label: "Client Satisfaction" },
+  { value: 24, suffix: "/7", label: "AI coverage for calls & chats" },
+  { value: 100, suffix: "%", label: "Built in accounts you own" },
+  { value: 2, suffix: "", label: "Languages: English & Hindi" },
+  { value: 1, suffix: "", label: "Point of contact: the founder" },
 ];
 
 /**

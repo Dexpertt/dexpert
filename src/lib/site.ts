@@ -5,7 +5,7 @@
 export const site = {
   name: "D Expert",
   legalName: "D Expert",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://dexpert.in").replace(/\/$/, ""), // TODO(owner): confirm the production domain
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://dexpert.in").replace(/\/$/, ""),
   tagline: "Helping Businesses Scale With AI Automation, AI Agents & Digital Growth",
   description:
     "D Expert builds AI voice agents, AI receptionists, chatbots, CRM and WhatsApp automation, high-converting websites and performance marketing systems that help businesses capture more leads and grow faster.",
@@ -26,18 +26,14 @@ export const site = {
     region: "Delhi",
     country: "IN",
     countryName: "India",
-    postalCode: "110001", // TODO(owner): confirm postal code for Local Business schema
   },
   geo: { latitude: 28.6139, longitude: 77.209 },
   hours: "Mo-Sa 09:30-19:30",
   hoursLabel: "Mon–Sat, 9:30 AM – 7:30 PM IST",
-  social: {
-    linkedin: "https://www.linkedin.com/", // TODO(owner): add real profile URLs
-    instagram: "https://www.instagram.com/",
-    youtube: "https://www.youtube.com/",
-    x: "https://x.com/",
-  },
-  twitterHandle: "@dexpert", // TODO(owner)
+  /** Add real profile URLs here (e.g. linkedin: "https://www.linkedin.com/in/..."). Empty = hidden. */
+  social: {} as Record<string, string>,
+  /** Add your real X/Twitter handle (e.g. "@yourhandle") or leave undefined. */
+  twitterHandle: undefined as string | undefined,
   calendly: {
     default: process.env.NEXT_PUBLIC_CALENDLY_URL || "https://calendly.com/dexprts/30min",
     aiDemo: process.env.NEXT_PUBLIC_CALENDLY_AI_DEMO_URL || "",

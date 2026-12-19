@@ -26,6 +26,9 @@ const staticRoutes: { path: string; priority: number; freq: MetadataRoute.Sitema
   { path: "/free-tools", priority: 0.75, freq: "monthly" },
   { path: "/business-growth-assessment", priority: 0.75, freq: "monthly" },
   { path: "/voice-agent-demo", priority: 0.85, freq: "monthly" },
+  { path: "/privacy-policy", priority: 0.3, freq: "yearly" },
+  { path: "/terms-and-conditions", priority: 0.3, freq: "yearly" },
+  { path: "/refund-policy", priority: 0.3, freq: "yearly" },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

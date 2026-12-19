@@ -33,9 +33,9 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
     <>
       <JsonLd data={articleSchema({ title: c.title, description: c.summary, path: `/case-studies/${c.slug}`, date: "2026-09-01" })} />
       <PageHero
-        eyebrow={`Case Study · ${c.industry}`}
+        eyebrow={`Example scenario · ${c.industry}`}
         title={c.title}
-        description={c.summary}
+        description={`${c.summary} This is an illustrative scenario based on common situations we solve; the business is not named and benefits are typical, not guaranteed.`}
         breadcrumbs={[
           { name: "Case Studies", path: "/case-studies" },
           { name: c.title, path: `/case-studies/${c.slug}` },

@@ -152,7 +152,7 @@ export const pillars: Pillar[] = [
       "Most growing businesses run on copy-paste: leads moved between apps by hand, follow-ups that depend on memory, reports rebuilt every Monday. We map your workflows and connect your tools with AI-powered automations, so data flows, follow-ups fire and your team gets hours back every week.",
     scene: "workflow",
     heroStats: [
-      { value: "100+", label: "Automations built" },
+      { value: "24/7", label: "Workflows that run without you" },
       { value: "5,000+", label: "Apps we can connect" },
       { value: "Minutes", label: "Speed-to-lead, not days" },
     ],
@@ -209,7 +209,7 @@ export const pillars: Pillar[] = [
       "Your website is your hardest-working salesperson, or your most expensive brochure. We design and build premium, lightning-fast websites that earn trust in the first five seconds, make the next step obvious and plug straight into your CRM, chatbot and booking system.",
     scene: "web",
     heroStats: [
-      { value: "30+", label: "Websites launched" },
+      { value: "Mobile-first", label: "Design on every build" },
       { value: "95+", label: "PageSpeed target on every build" },
       { value: "< 1s", label: "Target load time on modern devices" },
     ],

@@ -8,7 +8,7 @@ import { TrustStats } from "@/components/sections/home/trust-stats";
 export const metadata: Metadata = buildMetadata({
   title: "Portfolio | AI Agents, Automation & Website Projects | D Expert",
   description:
-    "Explore D Expert projects: AI receptionists, lead qualification agents, AI chatbots, ecommerce automation, and high-converting websites for dental clinics, roofers, contractors, real estate and restaurants.",
+    "Explore D Expert sample projects: AI receptionists, lead qualification agents, AI chatbots, ecommerce automation, and high-converting websites for dental clinics, roofers, contractors, real estate and restaurants.",
   path: "/portfolio",
   keywords: ["AI agency portfolio", "website design portfolio", "AI automation case examples"],
 });
@@ -17,13 +17,13 @@ export default function PortfolioPage() {
   return (
     <>
       <PageHero
-        eyebrow="Portfolio"
+        eyebrow="Sample Projects"
         title={
           <>
             Work that <span className="text-gradient-animated">answers, books & sells</span>
           </>
         }
-        description="AI voice agents, chatbots, automation systems, websites and campaigns built for clinics, local service businesses, real estate, ecommerce and startups."
+        description="Example builds that show how we design AI voice agents, chatbots, automation systems and websites for clinics, local service businesses, real estate, ecommerce and startups. These are illustrative solution examples, not individual client results."
         breadcrumbs={[{ name: "Portfolio", path: "/portfolio" }]}
       />
       <section className="pb-16">
@@ -32,7 +32,7 @@ export default function PortfolioPage() {
         </div>
       </section>
       <TrustStats />
-      <CTASection title="Want results like these?" description="Tell us about your business and we'll show you exactly what we'd build, and what it could do for you." />
+      <CTASection title="Want a system like this?" description="Tell us about your business and we'll show you exactly what we'd build, and what it could do for you." />
     </>
   );
 }

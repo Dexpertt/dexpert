@@ -55,7 +55,10 @@ export function Footer() {
       <div className="border-t border-white/8">
         <div className="container-x flex flex-col items-center justify-between gap-4 py-6 text-xs text-subtle md:flex-row">
           <p>© {year} {site.legalName}. All rights reserved. AI systems built to support your team, not replace it.</p>
-          <div className="flex gap-5">
+          <div className="flex flex-wrap justify-center gap-5">
+            <Link href="/privacy-policy" className="hover:text-primary">Privacy Policy</Link>
+            <Link href="/terms-and-conditions" className="hover:text-primary">Terms &amp; Conditions</Link>
+            <Link href="/refund-policy" className="hover:text-primary">Refund Policy</Link>
             {Object.entries(site.social).map(([k, v]) => (
               <a key={k} href={v} target="_blank" rel="noopener noreferrer" className="capitalize hover:text-primary">
                 {k === "x" ? "X" : k}

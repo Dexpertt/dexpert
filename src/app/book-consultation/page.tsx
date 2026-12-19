@@ -5,7 +5,6 @@ import { PageHero } from "@/components/shared/page-hero";
 import { BookingCenter } from "@/components/booking/booking-center";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { FAQSection } from "@/components/sections/faq-section";
-import { Testimonials } from "@/components/sections/home/testimonials";
 
 export const metadata: Metadata = buildMetadata({
   title: "Book a Free Consultation | AI Demo & Strategy Call | D Expert",
@@ -59,7 +58,6 @@ export default function BookConsultationPage() {
           </ul>
         </div>
       </section>
-      <Testimonials />
       <FAQSection faqs={faqs} title="Booking questions" />
     </>
   );

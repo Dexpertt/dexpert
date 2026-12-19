@@ -4,7 +4,7 @@ import { Reveal } from "@/components/shared/reveal";
 
 export function TrustStats() {
   return (
-    <section aria-label="Results at a glance" className="relative py-10">
+    <section aria-label="What you get" className="relative py-10">
       <div className="container-x">
         <Reveal className="glass border-gradient grid grid-cols-2 divide-white/8 rounded-3xl md:grid-cols-4 md:divide-x">
           {trustStats.map((s, i) => (
