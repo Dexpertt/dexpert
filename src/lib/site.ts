@@ -39,7 +39,7 @@ export const site = {
   },
   twitterHandle: "@dexpert", // TODO(owner)
   calendly: {
-    default: process.env.NEXT_PUBLIC_CALENDLY_URL || "https://calendly.com/dexpert/strategy-call",
+    default: process.env.NEXT_PUBLIC_CALENDLY_URL || "https://calendly.com/dexprts/30min",
     aiDemo: process.env.NEXT_PUBLIC_CALENDLY_AI_DEMO_URL || "",
     automation: process.env.NEXT_PUBLIC_CALENDLY_AUTOMATION_URL || "",
     marketing: process.env.NEXT_PUBLIC_CALENDLY_MARKETING_URL || "",
