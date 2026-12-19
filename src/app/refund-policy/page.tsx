@@ -22,7 +22,7 @@ export default function RefundPolicyPage() {
         },
         {
           heading: "Monthly plans",
-          body: <p>Monthly retainers can be cancelled at any time with 30 days&rsquo; written notice to <a href={`mailto:${site.email}`}>{site.email}</a>. Fees for the current paid month are not refundable, but no further charges are raised after the notice period ends. Any work completed up to that date is handed over to you.</p>,
+          body: <p>Monthly plans have a 3-month minimum term (unless your proposal says otherwise). After that, they can be cancelled at any time with 30 days&rsquo; written notice to <a href={`mailto:${site.email}`}>{site.email}</a>. Fees for the current paid month are not refundable, but no further charges are raised after the notice period ends. Any work completed up to that date is handed over to you.</p>,
         },
         {
           heading: "One-time projects and setup fees",
