@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { contactSchema, type ContactInput } from "@/lib/validation";
 import { submitLead } from "@/lib/submit-lead";
+import { trackLeadConversion } from "@/lib/track-conversion";
 import { whatsappLink } from "@/lib/site";
 import { Input, Textarea, Select, Label, FieldError } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -27,6 +28,7 @@ export function ContactForm() {
     setError(null);
     try {
       await submitLead("contact-form", data);
+      trackLeadConversion();
       setDone(true);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong.");

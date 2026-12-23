@@ -6,6 +6,7 @@ import { PageHero } from "@/components/shared/page-hero";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Reveal, Stagger, StaggerItem } from "@/components/shared/reveal";
 import { Icon } from "@/components/shared/icon";
+import { CallbackForm } from "@/components/forms/callback-form";
 import { BookButton } from "@/components/shared/cta-buttons";
 import { Button } from "@/components/ui/button";
 import { ProjectCard } from "@/components/portfolio/project-card";
@@ -56,7 +57,7 @@ function HeroVisual({ scene }: { scene: Pillar["scene"] }) {
   }
 }
 
-export function PillarPage({ pillar }: { pillar: Pillar }) {
+export function PillarPage({ pillar, showCallbackForm = false }: { pillar: Pillar; showCallbackForm?: boolean }) {
   const related = pillar.related.map((s) => projects.find((p) => p.slug === s)).filter(Boolean) as typeof projects;
   return (
     <>
@@ -76,9 +77,17 @@ export function PillarPage({ pillar }: { pillar: Pillar }) {
         aside={<HeroVisual scene={pillar.scene} />}
       >
         <div className="flex flex-wrap gap-3">
-          <BookButton booking={pillar.cta.booking} size="lg">
-            {pillar.cta.primary} <ArrowRight />
-          </BookButton>
+          {showCallbackForm ? (
+            <Button size="lg" asChild>
+              <a href="#request-a-call">
+                Request a call <ArrowRight />
+              </a>
+            </Button>
+          ) : (
+            <BookButton booking={pillar.cta.booking} size="lg">
+              {pillar.cta.primary} <ArrowRight />
+            </BookButton>
+          )}
           {pillar.slug === "ai-voice-agents" ? (
             <Button size="lg" variant="secondary" asChild>
               <Link href="/voice-agent-demo">Hear a live demo</Link>
@@ -99,6 +108,18 @@ export function PillarPage({ pillar }: { pillar: Pillar }) {
           ))}
         </dl>
       </PageHero>
+
+      {showCallbackForm && (
+        <section id="request-a-call" className="scroll-mt-24 pb-10" aria-labelledby="callback-title">
+          <div className="container-x">
+            <div className="glass mx-auto max-w-3xl rounded-[2rem] p-6 md:p-10">
+              <h2 id="callback-title" className="text-2xl font-semibold text-foreground md:text-3xl">Rather have someone do it for you?</h2>
+              <p className="mb-7 mt-3 text-lg text-muted">Leave your details and we will call you. We can set up and run your Google Ads, Google Business Profile and social media for you.</p>
+              <CallbackForm source={`${pillar.slug}-callback`} />
+            </div>
+          </div>
+        </section>
+      )}
 
       {pillar.note && (
         <div className="container-x">

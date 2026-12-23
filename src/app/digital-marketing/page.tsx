@@ -13,5 +13,5 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function Page() {
-  return <PillarPage pillar={pillar} />;
+  return <PillarPage pillar={pillar} showCallbackForm />;
 }

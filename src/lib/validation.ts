@@ -41,6 +41,15 @@ export const contactSchema = z.object({
 });
 export type ContactInput = z.infer<typeof contactSchema>;
 
+export const callbackSchema = z.object({
+  name: z.string().trim().min(2, "Please enter your name").max(80),
+  phone: z.string().trim().regex(phoneRegex, "Please enter a valid phone number"),
+  email: z.string().trim().email("Please enter a valid email"),
+  businessName: z.string().trim().max(120).optional().or(z.literal("")),
+  message: z.string().trim().max(2000).optional().or(z.literal("")),
+});
+export type CallbackInput = z.infer<typeof callbackSchema>;
+
 /** Server-side envelope for every lead sent to the CRM webhook. */
 export const leadEnvelopeSchema = z.object({
   source: z.string().min(1).max(60),

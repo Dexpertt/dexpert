@@ -29,7 +29,8 @@ export function LeadMagnetForm({ compact = false }: { compact?: boolean }) {
     setServerError(null);
     try {
       setStep("Saving your details…");
-      await submitLead("instant-ai-automation-audit", data);
+      // The visitor still gets their report if lead delivery fails (the server logs it).
+      await submitLead("instant-ai-automation-audit", data).catch(() => {});
       let report: AuditReport | null = null;
       let auditError: string | undefined;
       if (data.website) {

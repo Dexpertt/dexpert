@@ -53,10 +53,13 @@ Useful scripts:
 | `NEXT_PUBLIC_CALENDLY_AI_DEMO_URL` | No | Calendly event for "Book AI Demo". Falls back to the default link. |
 | `NEXT_PUBLIC_CALENDLY_AUTOMATION_URL` | No | Calendly event for automation consultations. |
 | `NEXT_PUBLIC_CALENDLY_MARKETING_URL` | No | Calendly event for marketing consultations. |
-| `CRM_WEBHOOK_URL` | Strongly recommended | Every lead (contact form, lead magnet, tool results, assessments) is POSTed here as JSON. Works with GoHighLevel, HubSpot workflows, Zapier, Make, n8n or Pabbly. Without it, leads are only written to the server log. |
+| `RESEND_API_KEY`, `LEAD_EMAIL_TO` | Yes, unless a CRM webhook is set | Emails every lead through Resend. Without a verified domain, `LEAD_EMAIL_TO` must be the Resend account's own address. |
+| `LEAD_EMAIL_FROM` | No | Sender address on a domain verified in Resend. |
+| `CRM_WEBHOOK_URL` | Yes, unless lead email is set | Every lead (contact form, lead magnet, tool results, assessments) is POSTed here as JSON. Works with GoHighLevel, HubSpot workflows, Zapier, Make, n8n or Pabbly. If neither this nor lead email is set, forms show an error instead of a success message. |
 | `CRM_WEBHOOK_SECRET` | No | Sent as the `X-Webhook-Secret` header so your automation can reject fake requests. |
 | `PAGESPEED_API_KEY` | No | Google PageSpeed Insights key. When set, the Website Grader adds real Lighthouse performance data. Free from Google Cloud Console. |
 | `NEXT_PUBLIC_GA_ID` | No | Google Analytics 4 measurement ID (`G-XXXXXXX`). |
+| `NEXT_PUBLIC_GOOGLE_ADS_ID`, `NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL` | No | Google Ads tag ID (`AW-XXXX`) and conversion label, reported when a contact or call-back form is submitted. |
 
 ### Lead payload
 

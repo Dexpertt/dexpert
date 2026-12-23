@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { deliverLead } from "@/lib/lead-delivery";
+import { site } from "@/lib/site";
 import { leadEnvelopeSchema } from "@/lib/validation";
 
 export const runtime = "nodejs";
@@ -20,8 +22,9 @@ function rateLimited(ip: string) {
 }
 
 /**
- * Receives every lead (contact form, lead magnet, tool results) and forwards it
- * to the CRM webhook in CRM_WEBHOOK_URL (GoHighLevel, HubSpot, Zapier, Make, n8n…).
+ * Receives every lead (contact form, lead magnet, tool results) and delivers it by
+ * email and/or CRM webhook. Reports an error when nothing accepted it, so a visitor
+ * never sees "message received" for a lead that was lost.
  */
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
@@ -50,24 +53,11 @@ export async function POST(req: Request) {
     referer: req.headers.get("referer") ?? undefined,
   };
 
-  const webhook = process.env.CRM_WEBHOOK_URL;
-  if (webhook) {
-    try {
-      const res = await fetch(webhook, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...(process.env.CRM_WEBHOOK_SECRET ? { "X-Webhook-Secret": process.env.CRM_WEBHOOK_SECRET } : {}),
-        },
-        body: JSON.stringify(lead),
-        signal: AbortSignal.timeout(8000),
-      });
-      if (!res.ok) console.error("[lead] CRM webhook responded", res.status);
-    } catch (err) {
-      console.error("[lead] CRM webhook failed", err);
-    }
-  } else {
-    console.info("[lead] CRM_WEBHOOK_URL not set; lead received:", JSON.stringify({ source: lead.source, page: lead.page }));
+  if (!(await deliverLead(lead))) {
+    return NextResponse.json(
+      { ok: false, error: `We couldn't send your details just now. Please call or WhatsApp us on ${site.phone}.` },
+      { status: 502 },
+    );
   }
 
   return NextResponse.json({ ok: true });
