@@ -40,8 +40,10 @@ export function localBusinessSchema() {
     description: site.description,
     address: {
       "@type": "PostalAddress",
+      streetAddress: site.address.street,
       addressLocality: site.address.locality,
       addressRegion: site.address.region,
+      postalCode: site.address.postalCode,
       addressCountry: site.address.country,
     },
     geo: { "@type": "GeoCoordinates", latitude: site.geo.latitude, longitude: site.geo.longitude },
@@ -53,7 +55,7 @@ export function localBusinessSchema() {
         closes: "19:30",
       },
     ],
-    areaServed: [{ "@type": "City", name: "New Delhi" }, { "@type": "Country", name: "India" }, "Worldwide"],
+    areaServed: [{ "@type": "City", name: site.address.locality }, { "@type": "Country", name: "India" }, "Worldwide"],
     founder: { "@type": "Person", name: site.founder.name },
     parentOrganization: { "@id": absoluteUrl("/#organization") },
   };
@@ -134,7 +136,7 @@ export function personSchema() {
     description: site.founder.shortBio,
     url: absoluteUrl("/founder"),
     worksFor: { "@id": absoluteUrl("/#organization") },
-    address: { "@type": "PostalAddress", addressLocality: "New Delhi", addressCountry: "IN" },
+    address: { "@type": "PostalAddress", addressLocality: site.address.locality, addressCountry: site.address.country },
     knowsAbout: [
       "AI Automation",
       "AI Voice Agents",

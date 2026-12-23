@@ -50,7 +50,7 @@ export function WhatsAppButton() {
                   {m}
                 </a>
               ))}
-              <p className="mt-1 text-center text-[11px] text-subtle">WhatsApp {site.phone}</p>
+              <p className="mt-1 text-center text-[11px] text-subtle">WhatsApp {site.whatsappDisplay}</p>
             </div>
           </motion.div>
         )}

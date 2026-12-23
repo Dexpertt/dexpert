@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone, Clock } from "lucide-react";
 import { footerNav } from "@/lib/navigation";
-import { site, whatsappLink } from "@/lib/site";
+import { fullAddress, site, whatsappLink } from "@/lib/site";
 import { Logo } from "./logo";
 
 export function Footer() {
@@ -19,8 +19,8 @@ export function Footer() {
             <a href={`mailto:${site.email}`} className="flex items-center gap-2.5 hover:text-primary">
               <Mail aria-hidden className="size-4 text-primary" /> {site.email}
             </a>
-            <span className="flex items-center gap-2.5">
-              <MapPin aria-hidden className="size-4 text-primary" /> {site.address.locality}, {site.address.countryName}
+            <span className="flex max-w-sm items-start gap-2.5">
+              <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-primary" /> {fullAddress}
             </span>
             <span className="flex items-center gap-2.5">
               <Clock aria-hidden className="size-4 text-primary" /> {site.hoursLabel}

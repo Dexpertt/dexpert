@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 export const metadata: Metadata = buildMetadata({
   title: "About D Expert | AI Automation & Digital Marketing Agency",
   description:
-    "D Expert is an AI automation and digital marketing agency founded by Pankaj Thakur in New Delhi. We help businesses automate operations, support customers and generate leads with AI.",
+    "D Expert is an AI automation and digital marketing agency founded by Pankaj Thakur and based in Mohali, Punjab. We help businesses automate operations, support customers and generate leads with AI.",
   path: "/about",
   keywords: ["about D Expert", "AI automation agency India"],
 });

@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
-import { site, whatsappLink, whatsappMessages } from "@/lib/site";
+import { fullAddress, site, whatsappLink, whatsappMessages } from "@/lib/site";
 import { PageHero } from "@/components/shared/page-hero";
 import { ContactForm } from "@/components/forms/contact-form";
 import { ContactGlobeSection } from "@/components/sections/contact-globe-section";
 import { Reveal } from "@/components/shared/reveal";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Contact D Expert | AI Automation Agency in New Delhi",
-  description: `Contact D Expert for AI voice agents, automation, websites and digital marketing. Call or WhatsApp ${site.phone}, or send us a message. Based in New Delhi, serving clients worldwide.`,
+  title: "Contact D Expert | AI Automation Agency in Mohali",
+  description: `Contact D Expert for AI voice agents, automation, websites and digital marketing. Call ${site.phone}, or send us a message. Based in Mohali, Punjab, serving clients worldwide.`,
   path: "/contact",
-  keywords: ["contact AI agency", "AI automation agency New Delhi"],
+  keywords: ["contact AI agency", "AI automation agency Mohali"],
 });
 
 export default function ContactPage() {
@@ -47,8 +47,8 @@ export default function ContactPage() {
                     <Mail className="size-5 text-primary" aria-hidden /> {site.email}
                   </a>
                 </li>
-                <li className="flex items-center gap-3 text-foreground">
-                  <MapPin className="size-5 text-primary" aria-hidden /> New Delhi, India
+                <li className="flex items-start gap-3 text-foreground">
+                  <MapPin className="size-5 shrink-0 text-primary" aria-hidden /> {fullAddress}
                 </li>
                 <li className="flex items-center gap-3 text-foreground">
                   <Clock className="size-5 text-primary" aria-hidden /> {site.hoursLabel}
@@ -69,8 +69,8 @@ export default function ContactPage() {
             </div>
             <div className="glass overflow-hidden rounded-[2rem]">
               <iframe
-                title="D Expert location: New Delhi"
-                src="https://www.google.com/maps?q=New+Delhi,+India&output=embed"
+                title="D Expert location: Mohali"
+                src={`https://www.google.com/maps?q=${encodeURIComponent(fullAddress)}&output=embed`}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 className="h-56 w-full grayscale invert-[0.9] hue-rotate-180"

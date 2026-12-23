@@ -13,7 +13,7 @@ function latLng(lat: number, lng: number, r = R) {
   return new THREE.Vector3(-r * Math.sin(phi) * Math.cos(theta), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(theta));
 }
 
-const HQ = { name: "New Delhi", lat: 28.6139, lng: 77.209 };
+const HQ = { name: "Mohali", lat: 30.7046, lng: 76.7179 };
 const cities = [
   { name: "New York", lat: 40.71, lng: -74.0 },
   { name: "London", lat: 51.5, lng: -0.12 },

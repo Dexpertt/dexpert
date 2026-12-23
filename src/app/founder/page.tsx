@@ -23,10 +23,10 @@ import { IdleVoiceOrb } from "@/components/voice/idle-voice-orb";
 export const metadata: Metadata = buildMetadata({
   title: "Meet Pankaj Thakur | Automation & Digital Marketing Expert | D Expert",
   description:
-    "Pankaj Thakur is the founder of D Expert, an AI automation and digital marketing expert in New Delhi helping businesses scale with AI voice agents, chatbots, CRM automation and performance marketing.",
+    "Pankaj Thakur is the founder of D Expert, an AI automation and digital marketing expert in Mohali helping businesses scale with AI voice agents, chatbots, CRM automation and performance marketing.",
   path: "/founder",
   type: "profile",
-  keywords: ["Pankaj Thakur", "AI automation expert India", "digital marketing expert New Delhi"],
+  keywords: ["Pankaj Thakur", "AI automation expert India", "digital marketing expert Mohali"],
 });
 
 export default function FounderPage() {
@@ -47,7 +47,7 @@ export default function FounderPage() {
             <p className="text-xl text-foreground/90">{site.founder.role}</p>
             <p className="max-w-xl leading-relaxed text-muted">{site.founder.shortBio}</p>
             <div className="flex flex-wrap items-center gap-4 text-sm text-muted">
-              <span className="flex items-center gap-2"><MapPin className="size-4 text-primary" aria-hidden /> New Delhi, India</span>
+              <span className="flex items-center gap-2"><MapPin className="size-4 text-primary" aria-hidden /> Mohali, India</span>
               <a href={`tel:${site.phoneRaw}`} className="flex items-center gap-2 hover:text-primary"><Phone className="size-4 text-primary" aria-hidden /> {site.phone}</a>
             </div>
             <div className="flex flex-wrap gap-3">

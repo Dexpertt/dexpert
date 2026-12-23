@@ -55,7 +55,7 @@ export async function POST(req: Request) {
 
   if (!(await deliverLead(lead))) {
     return NextResponse.json(
-      { ok: false, error: `We couldn't send your details just now. Please call or WhatsApp us on ${site.phone}.` },
+      { ok: false, error: `We couldn't send your details just now. Please call us on ${site.phone}.` },
       { status: 502 },
     );
   }

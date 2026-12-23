@@ -1,6 +1,6 @@
 # D Expert: AI Automation & Digital Growth Website
 
-Premium marketing site for **D Expert** (Pankaj Thakur, New Delhi), built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, React Three Fiber, Framer Motion and GSAP.
+Premium marketing site for **D Expert** (Pankaj Thakur, Mohali), built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, React Three Fiber, Framer Motion and GSAP.
 
 - 57 statically generated pages, plus 2 API routes (`/api/lead`, `/api/audit`) and a dynamic OG image route (`/og`)
 - 5 interactive 3D scenes that lazy-load, pause offscreen and fall back gracefully without WebGL or with reduced motion
@@ -86,7 +86,7 @@ All copy lives in `src/content/*.ts` and `src/lib/site.ts`. Search the project f
 
 | What | Where | Notes |
 | --- | --- | --- |
-| Domain, email, postal code, social links, Twitter handle | `src/lib/site.ts` | Phone and WhatsApp (`+91 98737 63204`) are already set. |
+| Domain, email, postal code, social links, Twitter handle | `src/lib/site.ts` | Phone, WhatsApp and office address are already set. |
 | Stats ("50+ projects", etc.) | `src/content/testimonials.ts` → `trustStats` | **Placeholders.** Confirm or change them. |
 | Client logos | `src/content/testimonials.ts` → `clientLogos` | **Placeholder wordmarks.** Add real SVGs to `/public/logos`, and only with permission. |
 | Testimonials | `src/content/testimonials.ts` | **Placeholders.** Replace with real, permitted quotes. |

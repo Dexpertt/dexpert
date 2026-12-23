@@ -20,7 +20,7 @@ import { homeFaqs } from "@/content/faqs";
 export const metadata: Metadata = buildMetadata({
   title: "D Expert | AI Automation, AI Voice Agents & Digital Marketing Agency",
   description:
-    "Scale your business with AI automation. D Expert builds AI voice agents, AI receptionists, chatbots, CRM & WhatsApp automation, websites and Google & Meta Ads that capture more leads. Based in New Delhi.",
+    "Scale your business with AI automation. D Expert builds AI voice agents, AI receptionists, chatbots, CRM & WhatsApp automation, websites and Google & Meta Ads that capture more leads. Based in Mohali, India.",
   path: "/",
   keywords: ["AI automation agency", "AI receptionist", "AI voice agent India"],
 });

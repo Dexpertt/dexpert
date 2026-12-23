@@ -17,17 +17,22 @@ export const site = {
     shortBio:
       "Pankaj Thakur is the founder of D Expert, an AI automation and digital marketing specialist who helps clinics, local service businesses, agencies and startups turn missed calls, slow follow-ups and manual work into automated growth systems.",
   },
-  phone: "+91 98737 63204",
-  phoneRaw: "+919873763204",
+  phone: "+91 98884 40300",
+  phoneRaw: "+919888440300",
+  /** WhatsApp runs on its own number. Keep both lines in sync. */
   whatsapp: "919873763204",
+  whatsappDisplay: "+91 98737 63204",
   email: "info@dexpert.in",
   address: {
-    locality: "New Delhi",
-    region: "Delhi",
+    street: "C 201-202 C, Phase 8B, Industrial Area Phase 8",
+    locality: "Mohali",
+    district: "SAS Nagar",
+    region: "Punjab",
+    postalCode: "160071",
     country: "IN",
     countryName: "India",
   },
-  geo: { latitude: 28.6139, longitude: 77.209 },
+  geo: { latitude: 30.7046, longitude: 76.7179 },
   hours: "Mo-Sa 09:30-19:30",
   hoursLabel: "Mon–Sat, 9:30 AM – 7:30 PM IST",
   /** Add real profile URLs here (e.g. linkedin: "https://www.linkedin.com/in/..."). Empty = hidden. */
@@ -59,9 +64,12 @@ export const site = {
     "Lead Generation Agency",
     "CRM Automation",
     "WhatsApp Automation",
-    "AI agency New Delhi",
+    "AI agency Mohali",
   ],
 } as const;
+
+/** Full postal address on one line. */
+export const fullAddress = `${site.address.street}, ${site.address.locality}, ${site.address.district}, ${site.address.region} ${site.address.postalCode}, ${site.address.countryName}`;
 
 export type BookingType = "consultation" | "aiDemo" | "automation" | "marketing";
 

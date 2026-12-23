@@ -2,7 +2,7 @@ import { Mail, MapPin, Phone, Clock } from "lucide-react";
 import { Globe3D } from "@/components/three/scenes";
 import { CalendlyEmbed } from "@/components/booking/calendly-embed";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { site, whatsappLink } from "@/lib/site";
+import { fullAddress, site, whatsappLink } from "@/lib/site";
 
 export function ContactGlobeSection({ withCalendar = true }: { withCalendar?: boolean }) {
   return (
@@ -11,7 +11,7 @@ export function ContactGlobeSection({ withCalendar = true }: { withCalendar?: bo
         <div className="flex flex-col gap-8">
           <SectionHeading
             align="left"
-            eyebrow="Based in New Delhi · Serving worldwide"
+            eyebrow="Based in Mohali · Serving worldwide"
             title={<span id="contact-globe-title">Let&apos;s build your <span className="text-gradient">AI growth system</span></span>}
             description="We work with businesses across India, the US, UK, UAE, Canada and Australia. Book a free strategy call, or reach Pankaj directly."
           />
@@ -38,10 +38,10 @@ export function ContactGlobeSection({ withCalendar = true }: { withCalendar?: bo
               </span>
             </a>
             <div className="glass flex items-center gap-3 rounded-2xl p-4">
-              <MapPin className="size-5 text-secondary" aria-hidden />
+              <MapPin className="size-5 shrink-0 text-secondary" aria-hidden />
               <span>
                 <span className="block text-xs text-muted">Office</span>
-                <span className="block text-sm font-medium text-foreground">New Delhi, India</span>
+                <span className="block text-sm font-medium text-foreground">{fullAddress}</span>
               </span>
             </div>
           </div>
