@@ -25,6 +25,8 @@ import {
   PROMPT_VAR,
   buildFirstMessage,
   buildPrompt,
+  callAccent,
+  callName,
   demoIndustries,
   demoLanguages,
   demoVoices,
@@ -120,7 +122,7 @@ function DemoCenter() {
       const quick = p === "connecting" || Date.now() - connectedAtRef.current < 8000;
       // The agent refused one of the per-call settings: retry once per field without it.
       const refused = OVERRIDE_REFUSED.exec(why)?.[1];
-      if (refused && quick && !droppedRef.current.has(refused) && droppedRef.current.size < 3) {
+      if (refused && quick && !droppedRef.current.has(refused) && droppedRef.current.size < 6) {
         console.warn("[voice demo] retrying without override:", refused);
         droppedRef.current.add(refused);
         setLines([]);
@@ -169,7 +171,15 @@ function DemoCenter() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ voice: args.voice.key, transport, language: args.language.code }),
         });
-        const data = (await res.json().catch(() => ({}))) as { conversationToken?: string; signedUrl?: string; voiceId?: string; error?: string; detail?: string };
+        const data = (await res.json().catch(() => ({}))) as {
+          conversationToken?: string;
+          signedUrl?: string;
+          voiceId?: string;
+          tts?: { speed: number; stability: number; similarityBoost: number };
+          expressive?: boolean;
+          error?: string;
+          detail?: string;
+        };
         if (phaseRef.current !== "connecting") return;
         if (!res.ok || !data.voiceId) {
           if (data.detail) console.error("[voice demo] setup problem:", data.detail);
@@ -177,15 +187,22 @@ function DemoCenter() {
           setP("idle");
           return;
         }
-        // The prompt and greeting go in as dynamic variables; language and voice as overrides.
+        // The prompt and greeting go in as dynamic variables; language, voice and voice tuning as overrides.
         const dropped = droppedRef.current;
+        const ok = (field: string) => !dropped.has(field) && !dropped.has(`tts.${field}`) && !dropped.has(`agent.${field}`);
+        const tts = {
+          ...(ok("voice_id") ? { voiceId: data.voiceId } : {}),
+          ...(data.tts && ok("speed") ? { speed: data.tts.speed } : {}),
+          ...(data.tts && ok("stability") ? { stability: data.tts.stability } : {}),
+          ...(data.tts && ok("similarity_boost") ? { similarityBoost: data.tts.similarityBoost } : {}),
+        };
         const overrides = {
-          ...(dropped.has("language") ? {} : { agent: { language: args.language.code } }),
-          ...(dropped.has("voice_id") ? {} : { tts: { voiceId: data.voiceId } }),
+          ...(ok("language") ? { agent: { language: args.language.code } } : {}),
+          ...(Object.keys(tts).length ? { tts } : {}),
         };
         const dynamicVariables = {
           [GREETING_VAR]: buildFirstMessage(args.industry, args.voice, args.language),
-          [PROMPT_VAR]: buildPrompt(args.industry, args.voice, args.language),
+          [PROMPT_VAR]: buildPrompt(args.industry, args.voice, args.language, { expressive: Boolean(data.expressive) }),
         };
         if (data.conversationToken) {
           startSession({ conversationToken: data.conversationToken, connectionType: "webrtc", overrides, dynamicVariables });
@@ -301,6 +318,7 @@ function DemoCenter() {
   const shownVoices = demoVoices.filter((v) => genderFilter === "all" || v.gender === genderFilter);
   const callIndustry = callArgs?.industry ?? industry;
   const callVoice = callArgs?.voice ?? voice;
+  const callVoiceName = callName(callVoice, callArgs?.language ?? language);
   const callLanguage = callArgs?.language ?? language;
   const remaining = MAX_CALL_SECONDS - seconds;
 
@@ -311,7 +329,7 @@ function DemoCenter() {
         ? "Connecting…"
         : phase === "live"
           ? isSpeaking
-            ? `${callVoice.name} is speaking`
+            ? `${callVoiceName} is speaking`
             : "Listening…"
           : "Call ended";
 
@@ -376,7 +394,7 @@ function DemoCenter() {
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {shownVoices.map((v) => (
-              <VoiceCard key={v.key} voice={v} selected={v.key === voiceKey} onSelect={() => pick(() => setVoiceKey(v.key))} canPreview={configured === true} />
+              <VoiceCard key={`${v.key}-${langCode}`} voice={v} language={language} selected={v.key === voiceKey} onSelect={() => pick(() => setVoiceKey(v.key))} canPreview={configured === true} />
             ))}
           </div>
         </fieldset>
@@ -405,7 +423,7 @@ function DemoCenter() {
           </div>
           <p className="flex items-start gap-2 text-xs leading-relaxed text-muted">
             <Languages className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
-            The agent greets you and holds the whole conversation in the language you pick. Hindi calls use natural everyday Hindi with common English words, the way people really talk.
+            The agent greets you and holds the whole conversation in the language you pick. Hindi calls switch to a native Hindi voice and speak everyday Delhi Hinglish, the way people really talk on the phone.
           </p>
         </fieldset>
       </div>
@@ -417,7 +435,7 @@ function DemoCenter() {
             <div>
               <p className="font-semibold text-foreground">{callIndustry.business}</p>
               <p className="text-xs text-muted">
-                {callVoice.name} · {callIndustry.role} · {callLanguage.label}
+                {callVoiceName} · {callIndustry.role} · {callLanguage.label}
               </p>
             </div>
             <div className="text-right">
@@ -504,7 +522,7 @@ function DemoCenter() {
             {lines.length === 0 && phase !== "connecting" && phase !== "live" && (
               <div className="m-auto max-w-sm text-center text-sm leading-relaxed text-muted">
                 <p>
-                  Press <span className="text-accent">Call</span> and allow your microphone. {voice.name} will {industry.direction === "outbound" ? "call you as a new lead of" : "answer as the " + industry.role + " at"} {industry.business}. Talk to {voice.gender === "female" ? "her" : "him"} exactly like a real customer would.
+                  Press <span className="text-accent">Call</span> and allow your microphone. {callName(voice, language)} will {industry.direction === "outbound" ? "call you as a new lead of" : "answer as the " + industry.role + " at"} {industry.business}. Talk to {voice.gender === "female" ? "her" : "him"} exactly like a real customer would.
                 </p>
                 <p className="mt-5 text-xs font-medium uppercase tracking-wider text-subtle">Try asking</p>
                 <ul className="mt-3 flex flex-wrap justify-center gap-2">
@@ -517,11 +535,11 @@ function DemoCenter() {
                 <p className="mt-5 text-xs text-subtle">Use headphones or a quiet room for the best experience. Calls last up to {MAX_CALL_SECONDS / 60} minutes.</p>
               </div>
             )}
-            {(phase === "connecting" || (phase === "live" && lines.length === 0)) && <p className="m-auto animate-pulse text-sm text-muted">{phase === "connecting" ? `Ringing ${callIndustry.business}…` : `${callVoice.name} is picking up…`}</p>}
+            {(phase === "connecting" || (phase === "live" && lines.length === 0)) && <p className="m-auto animate-pulse text-sm text-muted">{phase === "connecting" ? `Ringing ${callIndustry.business}…` : `${callVoiceName} is picking up…`}</p>}
             <AnimatePresence initial={false}>
               {lines.map((l) => (
                 <motion.div key={l.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className={cn("flex flex-col gap-1", l.role === "user" ? "items-end" : "items-start")}>
-                  <span className="text-[10px] uppercase tracking-wider text-subtle">{l.role === "agent" ? `${callVoice.name} · ${callIndustry.business}` : "You"}</span>
+                  <span className="text-[10px] uppercase tracking-wider text-subtle">{l.role === "agent" ? `${callVoiceName} · ${callIndustry.business}` : "You"}</span>
                   <p dir="auto" className={cn("max-w-[88%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed", l.role === "agent" ? "rounded-tl-sm bg-primary/10 text-foreground" : "rounded-tr-sm bg-secondary/20 text-foreground")}>
                     {l.text}
                   </p>
@@ -570,7 +588,8 @@ function Step({ n }: { n: number }) {
 /** Shared so only one preview plays at a time. */
 let previewAudio: HTMLAudioElement | null = null;
 
-function VoiceCard({ voice, selected, onSelect, canPreview }: { voice: DemoVoice; selected: boolean; onSelect: () => void; canPreview: boolean }) {
+function VoiceCard({ voice, language, selected, onSelect, canPreview }: { voice: DemoVoice; language: DemoLanguage; selected: boolean; onSelect: () => void; canPreview: boolean }) {
+  const name = callName(voice, language);
   const [playing, setPlaying] = useState(false);
   const [loading, setLoading] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -592,7 +611,7 @@ function VoiceCard({ voice, selected, onSelect, canPreview }: { voice: DemoVoice
     setLoading(true);
     try {
       if (!audioRef.current) {
-        const r = await fetch(`/api/voice-session?preview=${voice.key}`);
+        const r = await fetch(`/api/voice-session?preview=${voice.key}&lang=${language.code}`);
         const { previewUrl } = (await r.json()) as { previewUrl?: string | null };
         if (!previewUrl) return;
         audioRef.current = new Audio(previewUrl);
@@ -632,22 +651,22 @@ function VoiceCard({ voice, selected, onSelect, canPreview }: { voice: DemoVoice
         className={cn("flex size-11 shrink-0 items-center justify-center rounded-full text-base font-semibold", voice.gender === "female" ? "bg-[#FF7AD9]/15 text-[#FF7AD9]" : "bg-primary/15 text-primary")}
         aria-hidden
       >
-        {voice.name[0]}
+        {name[0]}
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2">
-          <span className="font-semibold text-foreground">{voice.name}</span>
+          <span className="font-semibold text-foreground">{name}</span>
           <span className="rounded-full bg-white/8 px-2 py-0.5 text-[10px] uppercase tracking-wider text-muted">{voice.gender}</span>
         </span>
         <span className="mt-0.5 block text-xs leading-relaxed text-muted">
-          {voice.style} · {voice.accent}
+          {voice.style} · {callAccent(voice, language)}
         </span>
       </span>
       {canPreview && (
         <button
           type="button"
           onClick={preview}
-          aria-label={playing ? `Stop ${voice.name}'s sample` : `Hear ${voice.name}'s voice`}
+          aria-label={playing ? `Stop ${name}'s sample` : `Hear ${name}'s voice`}
           className="flex size-9 shrink-0 items-center justify-center rounded-full border border-white/15 text-muted transition-colors hover:border-primary/50 hover:text-primary"
         >
           {loading ? <Loader2 className="size-4 animate-spin" /> : playing ? <Pause className="size-4" /> : <Play className="size-4" />}

@@ -116,8 +116,9 @@ Optional settings:
 | Variable | What it does |
 | --- | --- |
 | `ELEVENLABS_AGENT_ID`, `ELEVENLABS_AGENT_ID_MULTILINGUAL` | Use agents you created yourself instead of the auto-created ones. |
-| `ELEVENLABS_TTS_MODEL_EN`, `ELEVENLABS_TTS_MODEL` | Voice models for English (default `eleven_flash_v2`) and other languages (default `eleven_flash_v2_5`). |
-| `ELEVENLABS_VOICE_SARAH`, `_JESSICA`, `_ALICE`, `_CHRIS`, `_ERIC`, `_GEORGE` | Swap any voice for another ElevenLabs voice ID, for example an Indian-accent voice from the Voice Library. |
+| `ELEVENLABS_TTS_MODEL_EN`, `ELEVENLABS_TTS_MODEL` | Voice models for English and other languages (default `eleven_v4_turbo` with expressive mode for both; falls back to Flash if refused). |
+| `ELEVENLABS_VOICE_SARAH`, `_JESSICA`, `_ALICE`, `_CHRIS`, `_ERIC`, `_GEORGE` | Swap any voice for another ElevenLabs voice ID. |
+| `ELEVENLABS_VOICE_SARAH_HI`, `_JESSICA_HI`, … | Hindi calls auto-pick popular native Hindi voices from the Voice Library (needs the API key's Voices write permission). Set these to choose specific Hindi voices yourself. |
 | `VOICE_DEMO_CALLS_PER_HOUR` | Calls allowed per visitor per hour (default 12). |
 | `ELEVENLABS_API_BASE` | Regional API host, e.g. `https://api.in.residency.elevenlabs.io`. |
 

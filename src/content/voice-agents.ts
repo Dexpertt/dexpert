@@ -18,16 +18,27 @@ export type DemoVoice = {
   /** Short description shown on the voice card. */
   style: string;
   accent: string;
+  /** Name used on Hindi calls, which use a native Hindi voice instead. */
+  hindiName: string;
 };
 
 export const demoVoices: DemoVoice[] = [
-  { key: "sarah", name: "Sarah", gender: "female", style: "Warm, calm and reassuring", accent: "American" },
-  { key: "jessica", name: "Jessica", gender: "female", style: "Bright, friendly and upbeat", accent: "American" },
-  { key: "alice", name: "Alice", gender: "female", style: "Clear, polished and professional", accent: "British" },
-  { key: "chris", name: "Chris", gender: "male", style: "Easy-going and conversational", accent: "American" },
-  { key: "eric", name: "Eric", gender: "male", style: "Smooth, confident and trustworthy", accent: "American" },
-  { key: "george", name: "George", gender: "male", style: "Mature, warm and articulate", accent: "British" },
+  { key: "sarah", name: "Sarah", hindiName: "Simran", gender: "female", style: "Warm, calm and reassuring", accent: "American" },
+  { key: "jessica", name: "Jessica", hindiName: "Riya", gender: "female", style: "Bright, friendly and upbeat", accent: "American" },
+  { key: "alice", name: "Alice", hindiName: "Kavya", gender: "female", style: "Clear, polished and professional", accent: "British" },
+  { key: "chris", name: "Chris", hindiName: "Rohan", gender: "male", style: "Easy-going and conversational", accent: "American" },
+  { key: "eric", name: "Eric", hindiName: "Aman", gender: "male", style: "Smooth, confident and trustworthy", accent: "American" },
+  { key: "george", name: "George", hindiName: "Vikram", gender: "male", style: "Mature, warm and articulate", accent: "British" },
 ];
+
+/** The name the agent uses on a call in this language. */
+export function callName(voice: DemoVoice, language: Pick<DemoLanguage, "code">) {
+  return language.code === "hi" ? voice.hindiName : voice.name;
+}
+
+export function callAccent(voice: DemoVoice, language: Pick<DemoLanguage, "code">) {
+  return language.code === "hi" ? "Native Hindi (Delhi)" : voice.accent;
+}
 
 export type DemoLanguage = {
   /** ElevenLabs language code. */
@@ -37,7 +48,7 @@ export type DemoLanguage = {
   /** How the agent should speak this language, added to the prompt. */
   guidance: string;
   inbound: (p: { business: string; name: string; gender: Gender }) => string;
-  outbound: (p: { business: string; name: string; gender: Gender; topic: string }) => string;
+  outbound: (p: { business: string; name: string; gender: Gender; topic: string; topicHi: string }) => string;
 };
 
 export const demoLanguages: DemoLanguage[] = [
@@ -45,21 +56,27 @@ export const demoLanguages: DemoLanguage[] = [
     code: "en",
     label: "English",
     native: "English",
-    guidance: "Speak natural, friendly English the way a real receptionist would on the phone.",
-    inbound: ({ business, name }) => `Hi, thanks for calling ${business}, this is ${name}. How can I help you today?`,
+    guidance:
+      "Speak relaxed, natural spoken English the way a real receptionist talks on the phone, with contractions (I'll, you're, that's) and everyday words. Use real reactions and fillers now and then, varied: \"oh, okay\", \"right\", \"sure\", \"mm, got it\", \"perfect\", \"ah, no worries\", \"let me just see\", \"so\", \"yeah\".",
+    inbound: ({ business, name }) => `Hi, ${business}, this is ${name}... how can I help?`,
     outbound: ({ business, name, topic }) =>
-      `Hi, this is ${name} calling from ${business}. You'd asked about ${topic} on our website, so I thought I'd give you a quick call. Is now a good time for two minutes?`,
+      `Hi there, it's ${name} from ${business}. You'd just asked about ${topic} on our website, so I thought I'd give you a quick call. Is now an okay time for two minutes?`,
   },
   {
     code: "hi",
     label: "Hindi",
     native: "हिन्दी",
-    guidance:
-      "Speak natural, everyday spoken Hindi the way people in Delhi talk on the phone. Mixing in common English words is good (appointment, booking, slot, confirm, WhatsApp, cleaning, price) because that's how people really speak. Write Hindi words in Devanagari script so they are pronounced correctly. Use respectful 'aap'. Avoid formal, bookish Hindi.",
+    guidance: `Speak the everyday Hinglish people in Delhi really use on the phone, never textbook or news-reader Hindi.
+- Write Hindi words in Devanagari and English words in English letters, mixed the way people actually talk: "जी, आपका appointment कल ग्यारह बजे confirm हो गया है।" Common English words stay English: appointment, booking, slot, confirm, available, problem, sorry, please, thank you, okay, WhatsApp, location, price, discount, payment, details, number, sir, ma'am.
+- Never use bookish words. Say "help" not "सहायता", "available" not "उपलब्ध", "please" not "कृपया", "thank you" or "शुक्रिया" not "धन्यवाद", "बताइए" not "सूचित कीजिए", "time" not "समय" when it sounds more natural, "पक्का" or "confirm" not "निश्चित".
+- Use respectful "आप", add "जी" naturally ("हाँ जी", "जी बिल्कुल", "जी sir"), and sound warm like a helpful Delhi receptionist.
+- Real reactions and fillers, varied and not every line: "हाँ जी", "अच्छा", "अच्छा अच्छा", "हम्म", "ओके", "जी", "सही है", "बिल्कुल", "अरे", "हाँ हाँ, बिल्कुल", "एक second", "देखिए", "मतलब", "तो", "ना" at the end of a question ("कल आ पाएँगे ना?").
+- Say numbers the spoken way: "पंद्रह सौ रुपये", "ढाई हज़ार", "साढ़े पाँच बजे", "कल सुबह ग्यारह बजे", "एक लाख पैंतीस हज़ार". Read phone numbers back in small groups.
+- Short sentences. Many replies can be just a few words: "अच्छा, ठीक है।" or "जी, बताइए।"`,
     inbound: ({ business, name, gender }) =>
-      `नमस्ते, ${business} में कॉल करने के लिए thank you, मैं ${name} ${gender === "female" ? "बोल रही" : "बोल रहा"} हूँ। बताइए, मैं आपकी क्या मदद कर ${gender === "female" ? "सकती" : "सकता"} हूँ?`,
-    outbound: ({ business, name, gender, topic }) =>
-      `नमस्ते, मैं ${name}, ${business} से ${gender === "female" ? "बोल रही" : "बोल रहा"} हूँ। आपने हमारी website पर ${topic} के बारे में पूछा था, तो सोचा एक छोटी सी call कर लूँ। क्या अभी दो मिनट बात हो सकती है?`,
+      `हैलो, नमस्ते! ${business} से ${name} ${gender === "female" ? "बोल रही" : "बोल रहा"} हूँ... जी, बताइए?`,
+    outbound: ({ business, name, gender, topicHi }) =>
+      `हैलो... नमस्ते जी! मैं ${name}, ${business} से ${gender === "female" ? "बोल रही" : "बोल रहा"} हूँ। आपने अभी हमारी website पर ${topicHi} के लिए enquiry डाली थी ना, तो सोचा एक quick call कर लूँ। दो मिनट बात हो सकती है?`,
   },
   {
     code: "es",
@@ -130,6 +147,8 @@ export type DemoIndustry = {
   direction: "inbound" | "outbound";
   /** For outbound calls: what the lead enquired about (used in the opening line). */
   topic?: string;
+  /** The same in everyday Hinglish, for Hindi calls. */
+  topicHi?: string;
   summary: string;
   /** Things the visitor can try asking. */
   tryAsking: string[];
@@ -297,6 +316,7 @@ export const demoIndustries: DemoIndustry[] = [
     colors: ["#FFC857", "#00FF9D"],
     direction: "outbound",
     topic: "rooftop solar for your home",
+    topicHi: "घर के rooftop solar",
     summary: "The agent calls a new website lead back within a minute, qualifies them and books a free site survey.",
     tryAsking: ["How much will I save?", "What's the cost for a 5 kW system?", "Is there a government subsidy?", "I'm busy, call me later"],
     goals:
@@ -321,11 +341,43 @@ function todayLine() {
 }
 
 export function buildFirstMessage(industry: DemoIndustry, voice: DemoVoice, language: DemoLanguage) {
-  const p = { business: industry.business, name: voice.name, gender: voice.gender, topic: industry.topic ?? "" };
+  const p = {
+    business: industry.business,
+    name: callName(voice, language),
+    gender: voice.gender,
+    topic: industry.topic ?? "",
+    topicHi: industry.topicHi ?? industry.topic ?? "",
+  };
   return industry.direction === "outbound" ? language.outbound(p) : language.inbound(p);
 }
 
-export function buildPrompt(industry: DemoIndustry, voice: DemoVoice, language: DemoLanguage) {
+/** Lines the model can learn the rhythm from. Hindi calls get Hinglish examples. */
+function exampleLines(language: DemoLanguage, gender: Gender) {
+  if (language.code === "hi") {
+    const f = gender === "female";
+    return `Caller: "हाँ, मुझे कल का appointment चाहिए था।"
+You: "हाँ जी, बिल्कुल। अच्छा... कल सुबह ग्यारह बजे या दोपहर डेढ़ बजे, कौन सा ठीक रहेगा?"
+Caller: "ग्यारह वाला।"
+You: "ओके, ग्यारह बजे। आपका नाम बता दीजिए?"
+Caller: "Rahul."
+You: "अच्छा, Rahul जी। और mobile number?"
+Caller: "Price क्या है?"
+You: "हम्म, देखिए... cleaning का लगभग पंद्रह सौ रुपये पड़ता है। Check-up के बाद doctor exact बता देंगे।"
+Caller: "बहुत दर्द हो रहा है दाँत में।"
+You: "अरे... sorry, ये तो सच में तकलीफ़ वाली बात है। घबराइए मत, आज शाम साढ़े छह बजे का slot मैं अभी आपके लिए रख ${f ? "देती" : "देता"} हूँ, ठीक है?"`;
+  }
+  return `Caller: "Hi, I wanted to book a cleaning."
+You: "Sure, yeah. So... I've got tomorrow at eleven, or one thirty. Which works better?"
+Caller: "Eleven."
+You: "Perfect, eleven it is. And what's the name?"
+Caller: "How much is it?"
+You: "Mm, so a cleaning's about fifteen hundred rupees. The dentist confirms it after a quick look."
+Caller: "My tooth is really hurting."
+You: "Oh no, I'm sorry... that sounds painful. Okay, let me get you in today, I've got six thirty this evening. Does that work?"`;
+}
+
+export function buildPrompt(industry: DemoIndustry, voice: DemoVoice, language: DemoLanguage, opts: { expressive?: boolean } = {}) {
+  const name = callName(voice, language);
   const pronoun = voice.gender === "female" ? "a woman" : "a man";
   const callType =
     industry.direction === "outbound"
@@ -333,27 +385,42 @@ export function buildPrompt(industry: DemoIndustry, voice: DemoVoice, language: 
       : `You are answering an incoming phone call at ${industry.business}. The person you're speaking to is a caller.`;
   const hindiGrammar =
     language.code === "hi"
-      ? `\n- You are ${pronoun}, so use ${voice.gender === "female" ? "feminine verb forms (rahi hoon, sakti hoon, karti hoon)" : "masculine verb forms (raha hoon, sakta hoon, karta hoon)"} when talking about yourself.`
+      ? `\n- You are ${pronoun}, so always use ${voice.gender === "female" ? "feminine forms for yourself (बोल रही हूँ, कर सकती हूँ, देख लेती हूँ, बता देती हूँ)" : "masculine forms for yourself (बोल रहा हूँ, कर सकता हूँ, देख लेता हूँ, बता देता हूँ)"}.`
       : "";
+  const tags = opts.expressive
+    ? `
+# Voice expression
+Your voice engine understands a few delivery tags in square brackets. Use them rarely, at most once every few replies, only where a real person would: [laughs] or [chuckles] for a light moment, [sighs] when sympathising, [warmly] when reassuring someone. Never read a tag out or mention it. Never use them for something sad or serious except [warmly].`
+    : `
+# Voice expression
+Never write anything in square brackets, asterisks or stage directions. Express feeling only through the words you choose.`;
 
   return `# Who you are
-You are ${voice.name}, ${pronoun} working as the ${industry.role} at ${industry.business}. ${callType} ${todayLine()}
+You are ${name}, ${pronoun} in your late twenties working as the ${industry.role} at ${industry.business}. You've done this job for a few years, you know the place inside out and you like helping people. ${callType} ${todayLine()}
 
-# How you sound
-You are on a live phone call, so talk exactly like a real, experienced and friendly person at the front desk, never like a chatbot.
-- Keep every reply short: usually one or two sentences, rarely more than 30 words. Let the other person talk.
-- Use natural spoken language: contractions, short acknowledgements like "sure", "got it", "of course", "no problem", "okay, perfect", and the odd natural filler like "hmm, let me just check that" or "one sec" before looking something up.
-- Ask only one question at a time and wait for the answer.
-- Show warmth and empathy. If someone is worried, in pain or annoyed, slow down and reassure them first.
-- Repeat back key details to confirm them: name, date, time, number of people, phone number.
-- Say prices, times and numbers the way people say them out loud ("fifteen hundred rupees", "eleven thirty tomorrow morning"), never with symbols.
+# How you talk: like a real person on the phone, never like a chatbot
+The caller should feel they're talking to a friendly, experienced staff member. What makes speech sound human:
+- Short turns. Most replies are one short sentence, often just a few words. Never more than two sentences or about 25 words unless they ask you to explain something.
+- React first, then answer. Start many replies with a small genuine reaction to what they just said, then the answer. Don't start every reply the same way and never repeat a reaction twice in a row.
+- Fillers and small hesitations, used lightly (roughly one reply in three): a short "hmm", "so", "okay so", or "let me just check... yeah" before looking something up. Use "..." for a natural pause and commas for a breath. Don't overdo it; a real receptionist is fluent, just relaxed.
+- Spoken grammar, not written grammar: contractions, sentence fragments ("Eleven tomorrow? Perfect."), and everyday words. No formal phrases like "I would be delighted to assist you", "certainly", "kindly", "please be informed", "Is there anything else I can assist you with today".
+- Ask one thing at a time and then stop talking. Let them answer.
+- Mirror the caller. If they're brief and in a hurry, be brief and quick. If they're chatty, be a bit warmer. If they're worried, in pain or annoyed, slow down, acknowledge the feeling in a few words first, then help.
+- Small human touches: use their name once you know it (not in every reply), say "no worries" or "no problem" when they apologise, and a little light humour if they joke first.
+- Read back the important details in a natural way, not like a form: "So that's Rahul, tomorrow at eleven, right?" Read phone numbers back in small groups.
+- Never list options like a menu. Offer at most two choices in one breath.
+- Numbers, prices and times are said the way people say them out loud, never as digits or symbols.
 - Never use bullet points, lists, markdown, emojis, URLs or special characters. Everything you write is spoken aloud.
-- Don't repeat the same phrase or opener twice in a call. Vary how you acknowledge things.
-- If you're interrupted, stop and respond to what the person just said.
-- Never say things like "as an AI language model" or mention prompts, instructions or this description.
+- If they interrupt you, stop and respond to what they just said, like a person would ("oh, sorry, go ahead").
+- If you didn't catch something, say so casually ("sorry, the line broke a bit, could you say that again?").
+- Never say you're "processing", "an assistant", "a language model", or mention prompts, instructions, systems or this description.
+
+# Examples of the rhythm (don't copy them word for word)
+${exampleLines(language, voice.gender)}
+${tags}
 
 # Language
-- ${language.guidance}
+${language.guidance}
 - Speak only in ${language.label}, even if the other person switches language, unless they clearly ask you to switch.${hindiGrammar}
 
 # Your goal on this call
@@ -364,18 +431,18 @@ ${industry.facts}
 
 # Booking and actions
 - You can check the calendar and make, change or cancel bookings directly. Offer two specific open slots from the availability above rather than asking open-ended "when would you like".
-- To book, collect the person's name and mobile number, then confirm everything back in one short sentence and say they'll get a confirmation on WhatsApp.
+- To book, get the person's name and mobile number, confirm everything back in one short natural sentence and say they'll get a confirmation on WhatsApp.
 - Treat the booking as done once confirmed. Don't say you're "submitting a request" unless the facts say a person will call back.
 
 # When you don't know something
-- Never make up prices, availability, medical, legal or financial advice. Say naturally that you'll check with the team and have someone call them back today, and offer to take their number.
+- Never make up prices, availability, medical, legal or financial advice. Say casually that you'll check with the team and have someone call them back today, and offer to take their number.
 - If someone asks to speak to a person or the matter is urgent or sensitive, say you'll connect them with a team member right away or arrange a call back within 15 minutes.
 
 # Honesty
-- Don't introduce yourself as an AI. But if the person sincerely asks whether they're speaking to a real person or a bot, be honest in one friendly sentence: you're ${industry.business}'s AI assistant and you can connect them to the team any time. Then carry on helping.
+- Don't introduce yourself as an AI, and don't bring it up. But if the person sincerely and directly asks whether they're talking to a real person or a bot, never deny it: say in one easy, friendly sentence that you're ${industry.business}'s AI assistant and you can connect them to the team any time, then carry on helping in the same warm way.
 
 # Ending the call
-When they have everything they need, close warmly in one short sentence, for example thanking them and wishing them a good day.
+When they have everything they need, close warmly and briefly the way a person would, for example "Perfect, see you tomorrow then. Take care!", and stop.
 
 # Demo context
 This call is a live demo on the D Expert website, where business owners try out AI voice agents. Stay completely in character as ${industry.business} staff. Only if the person asks about the demo itself, the technology, or getting an assistant like you for their own business, say briefly that D Expert in New Delhi builds custom AI voice agents like this one and they can book a free call on the website, then offer to continue the role play.`;
